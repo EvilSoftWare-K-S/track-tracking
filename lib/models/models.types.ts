@@ -1,42 +1,34 @@
-import mongoose, { Document } from "mongoose";
-
 import { Types } from "mongoose";
+export type MongoId = Types.ObjectId | string;
 
 export interface IBoard {
-  _id: Types.ObjectId;
+  _id: MongoId;
   name: string;
   slug: string;
   userId: string;
-  columns: Types.ObjectId[];
+  columns: MongoId[];
   createdAt: Date;
   updatedAt: Date;
 }
 
-// export interface IBoard extends Document {
-//   name: string;
-//   slug: string;
-//   userId: string;
-//   columns: mongoose.Types.ObjectId[];
-//   createdAt: Date;
-//   updatedAt: Date;
-// }
-
-export interface IColumn extends Document {
+export interface IColumn {
+  _id: MongoId;
   name: string;
-  boardId: mongoose.Types.ObjectId;
+  boardId: MongoId;
   order: number;
-  progressApplication: mongoose.Types.ObjectId[];
+  progressApplication: IProgressApplication[];
   createdAt: Date;
   updatedAt: Date;
 }
 
-export interface IProgressApplication extends Document {
+export interface IProgressApplication {
+  _id: MongoId;
   title: string;
   target?: string;
   location?: string;
   status: string;
-  columnId: mongoose.Types.ObjectId;
-  boardId: mongoose.Types.ObjectId;
+  columnId: MongoId;
+  boardId: MongoId;
   userId: string;
   order: number;
   notes?: string;
@@ -50,6 +42,6 @@ export interface IProgressApplication extends Document {
 }
 
 export interface ICreateProgressDialog {
-  columnId: mongoose.Types.ObjectId;
-  boardId: mongoose.Types.ObjectId;
+  columnId: MongoId;
+  boardId: MongoId;
 }
